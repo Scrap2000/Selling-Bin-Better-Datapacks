@@ -1,0 +1,15 @@
+{
+  "values": {
+    "minecraft:iron_shovel": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:durability_processor",
+          "mode": "multiply",
+          "expression": "durability_percent / 100",
+          "can_sell": "durability_percent >= 10"
+        }
+      ]
+    }
+  }
+}

@@ -1,31 +1,14 @@
-# Selling Bin: Better datapacks
+# Example datapacks
 
-A NeoForge addon for WD's Selling Bin that gives datapack authors control over item prices and selling eligibility using item data, effects, enchantments and durability.
+Copy a folder below into your world's `datapacks` folder (or use its ZIP), then run `/reload`. Each includes a function to give labeled test items. Prices assume global multiplier 1 and no other rules.
 
-## Requirements
-- Minecraft 1.21.1
-- NeoForge 21.1.265 or later (declared minimum)
-- WD's Selling Bin 2.0 or later, as a separate installed mod
-- JEI or EMI is optional for recipe-viewer descriptions.
+| Example | Function after `/function better_datapacks_example:` |
+|---|---|
+| Food-Spoilage | `food_spoilage` |
+| Potion-Pricing | `potion_pricing` |
+| Enchanted-Equipment | `enchanted_equipment` |
+| Durability-Pricing | `durability_pricing` |
 
-Install both mod JARs in the Minecraft `mods` directory. The addon does not require a separate expression-evaluator library. Install the addon on both client and server for multiplayer.
+Food spoilage requires the mod defining `fffoodspoilageandpreservation:spoilage` to see changing stages. Stage 4 is an illustrative cutoff, not verified against that mod; adjust it to the actual moldy stage. The example beef label does not assert a fixed price because spoilage changes. If the component is missing, the default rules leave the price unchanged and allow selling.
 
-## Features
-- Four independent processors with sequential pricing and selling restrictions
-- Dynamic item data components, nested NBT paths, named inputs and wildcard projections
-- Expressions, lookup tables, typed matching, logical conditions and list functions
-- Custom descriptions, live Shift-hover placeholders, and JEI/EMI descriptions
-- Read-only inspection and pricing commands, bounded parsing caches and configuration checks
-
-## Documentation
-- [Getting started](docs/Getting-Started.md)
-- Processors: [NBT Reader](docs/Processors/NBT-Reader.md), [Effect](docs/Processors/Effect.md), [Enchantment](docs/Processors/Enchantment.md), [Durability](docs/Processors/Durability.md)
-- [Mathematics](docs/Mathematics.md) · [Variables](docs/Variables.md) · [Matching operators](docs/Matching-Operators.md)
-- [Price modes](docs/Price-Modes.md) · [Custom descriptions](docs/Custom-Descriptions.md)
-- [Debug commands](docs/Debug-Commands.md) · [Troubleshooting](docs/Troubleshooting.md)
-- [Example datapacks](examples/README.md) · [Changelog](CHANGELOG.md)
-
-## Credits
-Addon author listed in mod metadata: fntmanman. Created using MCreator. WD's Selling Bin is a separate required mod; credit its original author and link its official project page when publishing.
-
-This documentation describes the tested V2.9 source, prepared for the V3.0 release. See the private release checklist before publishing.
+The examples are illustrative and have not been run in Minecraft as packaged. Each contains a complete data map and pack metadata.
