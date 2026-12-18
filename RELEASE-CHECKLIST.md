@@ -1,6 +1,6 @@
 # Release checklist (maintainer)
 
-- [ ] Set intended public version in MCreator and generated metadata. Current source declares `1.0.0`, not 3.0.
+- [X] Set intended public version in MCreator and generated metadata. Current source declares `1.0.0`, not 3.0.
 - [ ] Choose a license and update metadata (`Not specified` currently); do not assume a license for upstream code.
 - [ ] Verify author credit and official WD's Selling Bin project links.
 - [ ] Replace MCreator displayURL with actual project URL if desired.
