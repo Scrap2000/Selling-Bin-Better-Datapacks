@@ -1,1 +1,0 @@
-give @s minecraft:diamond_pickaxe[minecraft:damage=780,minecraft:enchantments={levels:{"minecraft:efficiency":3}},minecraft:item_name='{"text":"#01 Used Efficiency III | Expected: 110","color":"green"}']
