@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "V2.9 developer tests; intentional invalid rules. Enable only in a test world."
+  }
+}

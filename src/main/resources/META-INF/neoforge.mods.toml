@@ -1,0 +1,54 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT License"
+
+[[mods]]
+modId="selling_bin_better_datapacks"
+version="1.0.0"
+displayName="Selling Bin: Better datapacks"
+displayURL="https://mcreator.net"
+logoFile="logo.png"
+credits="\nCreated using mod maker MCreator - https://mcreator.net/about\nwdiscute \u2014 Creator of WD's Selling Bin\n"
+authors="MCreator, fntmanman"
+description="An addon for WD's Selling Bin that expands datapack customization with four powerful processors for NBT and data components, effects, enchantments, and durability.\n\nFeatures configurable pricing expressions, selling restrictions, advanced matching, lookup tables, custom tooltips, JEI/EMI integration, debugging commands, and optional built-in datapacks."
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+
+# Start of user code block custom mixins
+# End of user code block custom mixins
+
+[[dependencies.selling_bin_better_datapacks]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.265,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.selling_bin_better_datapacks]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.selling_bin_better_datapacks]]
+modId="selling_bin"
+type="required"
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
+
+
+
+# Start of user code block dependencies configuration
+
+[[dependencies.selling_bin_better_datapacks]]
+modId="selling_bin"
+type="required"
+versionRange="[2.0,)"
+ordering="AFTER"
+side="BOTH"
+
+# End of user code block dependencies configuration

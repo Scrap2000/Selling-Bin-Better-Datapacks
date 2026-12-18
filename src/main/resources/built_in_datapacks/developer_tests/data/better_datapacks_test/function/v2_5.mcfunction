@@ -1,0 +1,10 @@
+give @s minecraft:stick[minecraft:custom_data={test_value:50}]
+give @s minecraft:stick
+give @s minecraft:paper[minecraft:custom_data={quality:"legendary"}]
+give @s minecraft:paper[minecraft:custom_data={quality:"common"}]
+give @s minecraft:potion[minecraft:potion_contents={potion:"minecraft:swiftness"}]
+give @s minecraft:enchanted_book[minecraft:stored_enchantments={levels:{"minecraft:sharpness":3}}]
+give @s minecraft:enchanted_book[minecraft:stored_enchantments={levels:{"minecraft:sharpness":1}}]
+give @s minecraft:stone_shovel[minecraft:damage=66]
+give @s minecraft:stone_shovel[minecraft:damage=125]
+give @s minecraft:beef

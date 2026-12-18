@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Example: price iron shovels by remaining durability."
+  }
+}

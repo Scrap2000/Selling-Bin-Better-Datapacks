@@ -1,0 +1,15 @@
+give @s minecraft:raw_iron[minecraft:custom_data={score:3}]
+give @s minecraft:raw_iron[minecraft:custom_data={score:1}]
+give @s minecraft:raw_gold[minecraft:custom_data={score:1}]
+give @s minecraft:raw_gold
+give @s minecraft:copper_ingot[minecraft:custom_data={score:1}]
+give @s minecraft:copper_ingot[minecraft:custom_data={score:0}]
+give @s minecraft:stone_shovel[minecraft:damage=10]
+give @s minecraft:stone_shovel[minecraft:damage=66]
+give @s minecraft:stone_shovel[minecraft:damage=125]
+give @s minecraft:wooden_sword[minecraft:enchantments={levels:{"minecraft:sharpness":3}}]
+give @s minecraft:wooden_sword
+give @s minecraft:arrow[minecraft:potion_contents={potion:"minecraft:strong_swiftness"}]
+give @s minecraft:gold_ingot[minecraft:custom_data={score:2}]
+give @s minecraft:gold_ingot[minecraft:custom_data={score:0}]
+give @s minecraft:iron_ingot[minecraft:custom_data={score:4}]

@@ -1,0 +1,6 @@
+give @s minecraft:prismarine_shard[minecraft:custom_data={effects:[{amplifier:1},{amplifier:3},{amplifier:2}]},minecraft:item_name='{"text":"#01 - Wildcard read | Expected: 160","color":"green","italic":false}']
+give @s minecraft:pumpkin_seeds[minecraft:custom_data={scores:[10,20,30]},minecraft:item_name='{"text":"#02 - List evaluation | Expected: 220","color":"green","italic":false}']
+give @s minecraft:leather[minecraft:custom_data={traits:["premium","moldy"]},minecraft:item_name='{"text":"#03 - Selling restriction | Expected: REJECTED","color":"red","italic":false}']
+give @s minecraft:potion[minecraft:potion_contents={potion:"minecraft:swiftness"},minecraft:item_name='{"text":"#04 - Effect inspection | Expected: 190","color":"green","italic":false}']
+give @s minecraft:enchanted_book[minecraft:stored_enchantments={levels:{"minecraft:sharpness":3}},minecraft:item_name='{"text":"#05 - Stored enchantment | Expected: 250","color":"green","italic":false}']
+give @s minecraft:diamond_pickaxe[minecraft:damage=780,minecraft:enchantments={levels:{"minecraft:efficiency":3}},minecraft:item_name='{"text":"#06 - Sequential price | Expected: 110","color":"green","italic":false}']

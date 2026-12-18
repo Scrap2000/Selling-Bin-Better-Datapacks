@@ -1,0 +1,982 @@
+{
+  "values": {
+    "minecraft:beef": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "inputs": {
+            "stage": {
+              "component": "fffoodspoilageandpreservation:spoilage",
+              "path": "stage",
+              "default": 0
+            },
+            "progress": {
+              "component": "fffoodspoilageandpreservation:spoilage",
+              "path": "progressTicks",
+              "default": 0
+            }
+          },
+          "expression": "-base_value * clamp(stage / 4, 0, 1)",
+          "can_sell": "stage < 4 && progress >= 0",
+          "description": [
+            "&7Spoilage reduces selling value.",
+            "&cMoldy food cannot be sold."
+          ],
+          "item_description": [
+            "&7Spoilage stage: {stage}",
+            "&7Progress: {progress}",
+            "&eAdjustment: {adjustment}",
+            "&7Allowed: {can_sell}"
+          ],
+          "show_generated_description": false
+        }
+      ]
+    },
+    "minecraft:stick": {
+      "base_value": 10,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "test_value",
+          "expression": "value * 2",
+          "description": [
+            "&aNumeric value doubles the bonus.",
+            "translate:item.minecraft.stick"
+          ],
+          "item_description": [
+            "&7Stored value: &f{value}",
+            "&eAdjustment: {adjustment}",
+            "&aPrice after rule: {final_value}"
+          ],
+          "show_generated_description": false
+        }
+      ]
+    },
+    "minecraft:paper": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "quality",
+          "match": {
+            "operator": "equals",
+            "value": "legendary"
+          },
+          "on_match": "current_value * 2",
+          "on_no_match": "-20",
+          "on_missing": "0",
+          "description": [
+            "&dLegendary quality sells for more."
+          ],
+          "item_description": [
+            "&7Quality: {value}",
+            "&eAdjustment: {adjustment}",
+            "&7Allowed: {can_sell}"
+          ],
+          "show_generated_description": false,
+          "show_selling_status": false
+        }
+      ]
+    },
+    "minecraft:carrot": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "stage",
+          "expression": "-value * 20",
+          "can_sell": "value < 4",
+          "can_sell_on_missing": true
+        }
+      ]
+    },
+    "minecraft:potato": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "quality",
+          "sell_match": {
+            "operator": "equals",
+            "value": "moldy"
+          },
+          "can_sell_on_match": false,
+          "can_sell_on_no_match": true,
+          "can_sell_on_missing": true
+        }
+      ]
+    },
+    "minecraft:apple": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "inputs": {
+            "stage": {
+              "component": "minecraft:custom_data",
+              "path": "stage",
+              "default": 0
+            },
+            "progress": {
+              "component": "minecraft:custom_data",
+              "path": "progress",
+              "default": 0
+            },
+            "quality": {
+              "component": "minecraft:custom_data",
+              "path": "quality",
+              "default": "normal"
+            }
+          },
+          "condition": {
+            "operator": "and",
+            "conditions": [
+              {
+                "input": "quality",
+                "operator": "equals",
+                "value": "premium"
+              },
+              {
+                "input": "stage",
+                "operator": "less_than",
+                "value": 2
+              }
+            ]
+          },
+          "on_match": "50 - stage * 10",
+          "on_no_match": "-stage * 20",
+          "can_sell": "stage < 4 && progress < 10000",
+          "sell_condition": {
+            "operator": "or",
+            "conditions": [
+              {
+                "input": "quality",
+                "operator": "equals",
+                "value": "moldy"
+              },
+              {
+                "operator": "not",
+                "conditions": [
+                  {
+                    "input": "quality",
+                    "operator": "in",
+                    "value": [
+                      "normal",
+                      "premium",
+                      "moldy"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "can_sell_on_match": false,
+          "can_sell_on_no_match": true
+        }
+      ]
+    },
+    "minecraft:bread": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "stage",
+          "expression": "-base_value * smoothstep(0, 4, value)",
+          "can_sell": "value < 4"
+        }
+      ]
+    },
+    "minecraft:book": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "score",
+          "match": {
+            "operator": "between",
+            "value": [
+              2,
+              5
+            ]
+          },
+          "on_match": "50",
+          "on_no_match": "-20"
+        }
+      ]
+    },
+    "minecraft:feather": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "traits",
+          "match": {
+            "operator": "contains_all",
+            "value": [
+              "rare",
+              "fresh"
+            ]
+          },
+          "on_match": "50",
+          "on_no_match": "0"
+        }
+      ]
+    },
+    "minecraft:flint": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "quality",
+          "match": {
+            "operator": "contains_ignore_case",
+            "value": "premium"
+          },
+          "on_match": "50",
+          "on_no_match": "0"
+        }
+      ]
+    },
+    "minecraft:coal": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "score",
+          "match": {
+            "operator": "is_type",
+            "value": "number"
+          },
+          "on_match": "50",
+          "on_no_match": "0"
+        }
+      ]
+    },
+    "minecraft:string": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "traits",
+          "match": {
+            "operator": "contains_any",
+            "value": [
+              "rare",
+              "fresh"
+            ]
+          },
+          "on_match": "50",
+          "on_no_match": "0"
+        }
+      ]
+    },
+    "minecraft:potion": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:effect_processor",
+          "effect": "minecraft:speed",
+          "on_match": "duration_seconds * level * 0.5",
+          "description": [
+            "&bLonger and stronger Speed effects sell for more."
+          ],
+          "item_description": [
+            "&bEffect: {effect}",
+            "&7Level: {level}",
+            "&7Seconds: {duration_seconds}",
+            "&eAdjustment: {adjustment}"
+          ],
+          "show_generated_description": false
+        }
+      ]
+    },
+    "minecraft:splash_potion": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:effect_processor",
+          "effect": "minecraft:speed",
+          "min_level": 2,
+          "min_duration": 600,
+          "on_match": "100",
+          "can_sell_on_no_match": false
+        }
+      ]
+    },
+    "minecraft:lingering_potion": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:effect_processor",
+          "effects": [
+            {
+              "effect": "minecraft:speed"
+            },
+            {
+              "effect": "minecraft:strength",
+              "min_duration": 1200
+            }
+          ],
+          "match_mode": "all",
+          "aggregation": "sum",
+          "on_match": "duration_seconds",
+          "can_sell_on_no_match": false
+        }
+      ]
+    },
+    "minecraft:tipped_arrow": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:effect_processor",
+          "effect": "minecraft:poison",
+          "match_mode": "none",
+          "can_sell_on_no_match": false
+        }
+      ]
+    },
+    "minecraft:suspicious_stew": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:effect_processor",
+          "effect": "minecraft:night_vision",
+          "on_match": "50"
+        }
+      ]
+    },
+    "minecraft:spider_eye": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:effect_processor",
+          "effect": "minecraft:poison",
+          "on_match": "-25"
+        }
+      ]
+    },
+    "minecraft:enchanted_book": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:enchantment_processor",
+          "enchantment": "minecraft:sharpness",
+          "min_level": 2,
+          "on_match": "level * 50",
+          "on_no_match": "0",
+          "can_sell_on_no_match": false,
+          "description": [
+            "&dRequires Sharpness II or higher."
+          ],
+          "item_description": [
+            "&dEnchantment: {enchantment}",
+            "&7Level: {level}",
+            "&7Allowed: {can_sell}",
+            "&eAdjustment: {adjustment}"
+          ],
+          "show_generated_description": false
+        }
+      ]
+    },
+    "minecraft:iron_pickaxe": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:enchantment_processor",
+          "enchantments": [
+            {
+              "enchantment": "minecraft:efficiency",
+              "min_level": 2
+            },
+            {
+              "enchantment": "minecraft:unbreaking",
+              "min_level": 1
+            }
+          ],
+          "match_mode": "all",
+          "aggregation": "sum",
+          "on_match": "level * 20",
+          "can_sell_on_no_match": false
+        }
+      ]
+    },
+    "minecraft:golden_helmet": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:enchantment_processor",
+          "enchantment": "minecraft:binding_curse",
+          "on_match": "0",
+          "can_sell_on_match": false
+        }
+      ]
+    },
+    "minecraft:iron_shovel": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:durability_processor",
+          "expression": "-base_value * (1 - durability_percent / 100)",
+          "can_sell": "durability_percent >= 10"
+        }
+      ]
+    },
+    "minecraft:diamond_pickaxe": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:durability_processor",
+          "expression": "-base_value * (1 - durability_percent / 100)",
+          "can_sell": "durability_percent >= 10"
+        },
+        {
+          "type": "selling_bin_better_datapacks:enchantment_processor",
+          "enchantment": "minecraft:efficiency",
+          "on_match": "level * 20"
+        }
+      ]
+    },
+    "minecraft:diamond": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:durability_processor",
+          "expression": "0",
+          "on_missing": "-20",
+          "can_sell_on_missing": true
+        }
+      ]
+    },
+    "minecraft:emerald": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:durability_processor",
+          "can_sell_on_missing": false
+        }
+      ]
+    },
+    "minecraft:golden_pickaxe": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:enchantment_processor",
+          "enchantments": [
+            {
+              "enchantment": "minecraft:efficiency"
+            },
+            {
+              "enchantment": "minecraft:unbreaking"
+            }
+          ],
+          "match_mode": "exact",
+          "aggregation": "sum",
+          "on_match": "level * 20",
+          "can_sell_on_no_match": false
+        }
+      ]
+    },
+    "minecraft:raw_iron": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "score",
+          "mode": "subtract",
+          "expression": "if(value >= 3, 25, 10)"
+        }
+      ]
+    },
+    "minecraft:raw_gold": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "score",
+          "mode": "set",
+          "expression": "if(value == 0, 0, 40)"
+        }
+      ]
+    },
+    "minecraft:copper_ingot": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "score",
+          "mode": "percentage",
+          "expression": "if(value > 0, -25, 25)"
+        }
+      ]
+    },
+    "minecraft:stone_shovel": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:durability_processor",
+          "mode": "multiply",
+          "expression": "if(durability_percent >= 90, 1, durability_percent / 100)",
+          "can_sell": "durability_percent >= 10",
+          "description": [
+            "&7Tools above 90% durability sell at full price."
+          ],
+          "item_description": [
+            "&7Durability: {durability_percent}%",
+            "&ePrice after rule: {final_value}",
+            "&7Allowed: {all_can_sell}"
+          ],
+          "show_generated_description": false
+        }
+      ]
+    },
+    "minecraft:wooden_sword": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:enchantment_processor",
+          "enchantment": "minecraft:sharpness",
+          "mode": "multiply",
+          "on_match": "if(level >= 3, 2, 1.25)"
+        }
+      ]
+    },
+    "minecraft:arrow": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:effect_processor",
+          "effect": "minecraft:speed",
+          "mode": "divide",
+          "on_match": "if(level >= 2, 2, 1)"
+        }
+      ]
+    },
+    "minecraft:gold_ingot": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "score",
+          "mode": "add",
+          "expression": "if(value == 0, 0, 100 / value)"
+        },
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "score",
+          "mode": "multiply",
+          "expression": "0.5"
+        }
+      ]
+    },
+    "minecraft:iron_ingot": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "score",
+          "mode": "divide",
+          "expression": "if(value == 0, 1, value)"
+        }
+      ]
+    },
+    "minecraft:wheat": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "quality",
+          "mode": "multiply",
+          "lookup": {
+            "fresh": "1",
+            "stale": "0.75",
+            "moldy": "0"
+          },
+          "lookup_default": "0.5",
+          "can_sell_on_missing": true,
+          "item_description": [
+            "&7Quality: {value}"
+          ]
+        }
+      ]
+    },
+    "minecraft:sugar": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "stage",
+          "lookup": {
+            "0": "0",
+            "2": "-50"
+          },
+          "lookup_default": "-25"
+        }
+      ]
+    },
+    "minecraft:clay_ball": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "path": "premium",
+          "lookup": {
+            "true": "50",
+            "false": "-20"
+          }
+        }
+      ]
+    },
+    "minecraft:brick": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "inputs": {
+            "quality": {
+              "path": "quality",
+              "default": "normal"
+            }
+          },
+          "lookup_input": "quality",
+          "lookup": {
+            "premium": "50",
+            "normal": "0"
+          },
+          "lookup_default": "-10"
+        }
+      ]
+    },
+    "minecraft:iron_axe": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "read_primary": false,
+          "mode": "multiply",
+          "expression": "durability_percent / 100",
+          "item_description": [
+            "&7Durability: {durability_percent}%"
+          ]
+        }
+      ]
+    },
+    "minecraft:golden_sword": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:enchantment_processor",
+          "enchantment": "minecraft:sharpness",
+          "on_match": "level * 10 + damage"
+        }
+      ]
+    },
+    "minecraft:glass_bottle": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:effect_processor",
+          "on_no_match": "max_stack_size"
+        }
+      ]
+    },
+    "minecraft:iron_hoe": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:durability_processor",
+          "expression": "total_enchantment_level * 10",
+          "can_sell": "has_custom_name == 1"
+        }
+      ]
+    },
+    "minecraft:pumpkin_seeds": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "scores",
+          "expression": "sum_list(value)*2",
+          "on_missing": "-10"
+        }
+      ]
+    },
+    "minecraft:melon_seeds": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "scores",
+          "expression": "avg_list(value)*10+min_list(value)+max_list(value)"
+        }
+      ]
+    },
+    "minecraft:beetroot_seeds": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "scores",
+          "expression": "median_list(value)*10+product_list(value)"
+        }
+      ]
+    },
+    "minecraft:rabbit_hide": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "traits",
+          "expression": "count_list(value)*5+unique_count(value)*10+count_matches(value,'rare')*20"
+        }
+      ]
+    },
+    "minecraft:leather": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "traits",
+          "expression": "count_matches(value,'premium')*25",
+          "can_sell": "count_matches(value,'moldy') == 0"
+        }
+      ]
+    },
+    "minecraft:amethyst_shard": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "levels",
+          "expression": "sum_list(value)+count_matches(value,2)*10"
+        }
+      ]
+    },
+    "minecraft:prismarine_shard": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "effects[*].amplifier",
+          "expression": "sum_list(value)*10"
+        }
+      ]
+    },
+    "minecraft:prismarine_crystals": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "read_primary": false,
+          "inputs": {
+            "scores": {
+              "path": "groups[*].entries[*].score"
+            },
+            "weights": {
+              "path": "weights"
+            }
+          },
+          "expression": "sum_list(scores)*avg_list(weights)"
+        }
+      ]
+    },
+    "minecraft:glowstone_dust": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "records[*]",
+          "expression": "unique_count(value)*25"
+        }
+      ]
+    },
+    "minecraft:redstone": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "flags",
+          "expression": "count_matches(value,true)*20-count_matches(value,false)*5"
+        }
+      ]
+    },
+    "minecraft:bone_meal": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "scores",
+          "expression": "if(count_list(value)==0, 10, sum_list(value))",
+          "can_sell": "count_list(value)<=3"
+        }
+      ]
+    },
+    "minecraft:quartz": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "data[*].score",
+          "expression": "count_list(value)*10",
+          "on_missing": "-25"
+        }
+      ]
+    },
+    "minecraft:echo_shard": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "scores[-1]",
+          "expression": "value*10"
+        }
+      ]
+    },
+    "minecraft:lapis_lazuli": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "scores[*]",
+          "expression": "count_matches(value,9007199254740993)*25+unique_count(value)*10"
+        }
+      ]
+    },
+    "minecraft:rabbit_foot": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "traits",
+          "expression": "if(count_matches(value, 'a,b()&&x') == 1, 50, 0)"
+        }
+      ]
+    },
+    "minecraft:gold_nugget": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "score",
+          "inputs": {
+            "bonus": {
+              "component": "minecraft:custom_data",
+              "path": "bonus"
+            }
+          },
+          "expression": "value+bonus"
+        }
+      ]
+    },
+    "minecraft:iron_nugget": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "score",
+          "expression": "if(value>0,20,not_a_function(1))"
+        }
+      ]
+    },
+    "minecraft:nether_brick": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "score",
+          "mode": "invalid",
+          "expression": "20"
+        }
+      ]
+    },
+    "minecraft:slime_ball": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "quality",
+          "match": {
+            "operator": "regex",
+            "value": "["
+          },
+          "on_match": "50",
+          "on_no_match": "0"
+        }
+      ]
+    },
+    "minecraft:magma_cream": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "score",
+          "can_sell": "value <",
+          "expression": "20"
+        }
+      ]
+    },
+    "minecraft:cocoa_beans": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin_better_datapacks:nbt_reader_processor",
+          "component": "minecraft:custom_data",
+          "path": "quality",
+          "condition": {
+            "operator": "and",
+            "conditions": [
+              {
+                "input": "value",
+                "operator": "regex",
+                "value": "premium.*"
+              },
+              {
+                "input": "score",
+                "operator": "greater_than_or_equal",
+                "value": 2
+              }
+            ]
+          },
+          "inputs": {
+            "score": {
+              "component": "minecraft:custom_data",
+              "path": "score"
+            }
+          },
+          "on_match": "50",
+          "on_no_match": "0"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+give @s minecraft:gold_nugget[minecraft:custom_data={score:5,bonus:20},minecraft:item_name='{"text":"#01 - Shared component A | Expected: 125","color":"green","italic":false}']
+give @s minecraft:gold_nugget[minecraft:custom_data={score:30,bonus:15},minecraft:item_name='{"text":"#02 - Shared component B | Expected: 145","color":"green","italic":false}']
+give @s minecraft:iron_nugget[minecraft:custom_data={score:1},minecraft:item_name='{"text":"#03 - Invalid inactive branch | Expected: 120","color":"green","italic":false}']
+give @s minecraft:nether_brick[minecraft:custom_data={score:1},minecraft:item_name='{"text":"#04 - Invalid mode | Expected: 100","color":"green","italic":false}']
+give @s minecraft:slime_ball[minecraft:custom_data={quality:"premium"},minecraft:item_name='{"text":"#05 - Invalid regex | Expected: 100","color":"green","italic":false}']
+give @s minecraft:magma_cream[minecraft:custom_data={score:1},minecraft:item_name='{"text":"#06 - Invalid sell rule | Expected: REJECTED","color":"red","italic":false}']
+give @s minecraft:cocoa_beans[minecraft:custom_data={quality:"premium_plus",score:3},minecraft:item_name='{"text":"#07 - Cached regex and tree | Expected: 150","color":"green","italic":false}']
+give @s minecraft:cocoa_beans[minecraft:custom_data={quality:"normal",score:3},minecraft:item_name='{"text":"#08 - Same tree, different value | Expected: 100","color":"green","italic":false}']

@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "An addon for WD's Selling Bin that expands datapack customization with four powerful processors for NBT and data components, effects, enchantments, and durability.\n\nFeatures configurable pricing expressions, selling restrictions, advanced matching, lookup tables, custom tooltips, JEI/EMI integration, debugging commands, and optional built-in datapacks."
+  }
+}
