@@ -1,0 +1,29 @@
+# Gradle
+.gradle/
+build/
+
+# Minecraft development environment
+run/
+runs/
+runClient/
+runServer/
+
+# IDE files
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+out/
+
+# MCreator temporary files
+.mcreator/
+logs/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Local configuration
+local.properties
